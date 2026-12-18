@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d12" />
+    <title>NOVA — личный кабинет</title>
+    <link rel="icon" type="image/svg+xml" href="nova-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebarPanel" aria-label="Основная навигация">
+        <div class="sidebar-head">
+          <a class="brand" href="#overview" data-view="overview" aria-label="NOVA главная">
+            <img class="brand-symbol" src="nova-mark.svg" alt="" />
+            <span>NOVA</span>
+          </a>
+          <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Закрыть меню">×</button>
+        </div>
+
+        <nav class="side-nav" aria-label="Навигация личного кабинета">
+          <button class="nav-item active" data-view="overview" aria-current="page" type="button">
+            <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z" /></svg>
+            <span>Обзор</span>
+          </button>
+          <button class="nav-item" data-view="analytics" type="button">
+            <svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2" /></svg>
+            <span>Аналитика</span>
+          </button>
+          <button class="nav-item" data-view="cards" type="button">
+            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" /><path d="M2 10h20" /></svg>
+            <span>Карты</span>
+          </button>
+          <button class="nav-item" data-view="payments" type="button">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM7 12h3m7-3h.01M7 17v2m10-2v2" /></svg>
+            <span>Платежи</span>
+          </button>
+          <button class="nav-item" data-view="services" type="button">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></svg>
+            <span>Все сервисы</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="nav-item" type="button" data-action="support">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4m0 3h.01" /></svg>
+            <span>Поддержка</span>
+          </button>
+          <button class="profile-card" type="button" data-action="profile">
+            <span class="profile-avatar" aria-hidden="true">AA</span>
+            <span><strong>Алексей А.</strong><small>Демо-профиль</small></span>
+            <b>•••</b>
+          </button>
+        </div>
+      </aside>
+      <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Закрыть меню" tabindex="-1" hidden></button>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="mobile-menu" id="menuButton" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebarPanel">☰</button>
+          <div>
+            <p class="eyebrow demo-badge">Демонстрационный режим</p>
+            <h1 id="pageTitle" tabindex="-1">Доброе утро, Алексей</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" type="button" id="searchButton" aria-label="Поиск">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="M16 16l5 5" /></svg>
+            </button>
+            <button class="icon-button notification" type="button" id="notificationButton" aria-label="Уведомления">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="view active" id="overview">
+          <section class="promo-hero" aria-labelledby="promoTitle">
+            <div class="promo-copy">
+              <span class="promo-kicker">ДЕМО-КОНЦЕПТ · КАРТА NOVA INFINITE</span>
+              <h2 id="promoTitle">Больше, чем карта.<br /><span>Ваш личный стиль.</span></h2>
+              <p>Знакомьтесь с Nova Infinite — продуманными привилегиями, внимательным сервисом и полным контролем в приложении.</p>
+              <div class="promo-actions">
+                <button class="lime-button" type="button" data-jump="cards">Открыть Nova Infinite <span>↗</span></button>
+                <button class="promo-link" type="button" data-jump="cashback">Узнать о привилегиях <span>→</span></button>
+              </div>
+              <small class="promo-disclaimer">Визуальная концепция: привилегии и сервисы не подключены.</small>
+            </div>
+            <div class="promo-card-stage" role="img" aria-label="Демо-концепция премиальной карты Nova">
+              <div class="card-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="card-spin-wrap">
+                <span class="card-smear-frame smear-left"></span>
+                <span class="card-smear-frame smear-center"></span>
+                <span class="card-smear-frame smear-right"></span>
+                <div class="premium-card">
+                  <svg class="card-engraving" viewBox="0 0 520 320" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="cardEnamel" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#080a0b" />
+                        <stop offset=".32" stop-color="#222729" />
+                        <stop offset=".7" stop-color="#111516" />
+                        <stop offset="1" stop-color="#070909" />
+                      </linearGradient>
+                      <linearGradient id="cardEnamelDeep" x1="0" y1="0" x2="1" y2=".8">
+                        <stop stop-color="#101314" />
+                        <stop offset=".42" stop-color="#292e30" />
+                        <stop offset=".76" stop-color="#171b1c" />
+                        <stop offset="1" stop-color="#090b0c" />
+                      </linearGradient>
+                      <linearGradient id="cardWaveEdge" x1="0" y1="0" x2="0" y2="1">
+                        <stop stop-color="#e7eee6" stop-opacity=".72" />
+                        <stop offset=".38" stop-color="#d8e6d2" stop-opacity=".42" />
+                        <stop offset=".7" stop-color="#b9ed64" stop-opacity=".5" />
+                        <stop offset="1" stop-color="#789c42" stop-opacity=".16" />
+                      </linearGradient>
+                      <linearGradient id="cardWaveGlint" x1="0" y1="0" x2="1" y2=".2">
+                        <stop stop-color="#dfffa0" stop-opacity="0" />
+                        <stop offset=".5" stop-color="#c9f76f" stop-opacity=".72" />
+                        <stop offset="1" stop-color="#dfffa0" stop-opacity="0" />
+                      </linearGradient>
+                      <filter id="cardTexture" x="0" y="0" width="100%" height="100%">
+                        <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="2" seed="11" />
+                      </filter>
+                      <linearGradient id="heroCardMetal" x1="0" y1="0" x2="1" y2=".18">
+                        <stop stop-color="#89949a" />
+                        <stop offset=".22" stop-color="#c1c9cc" />
+                        <stop offset=".48" stop-color="#a4afb4" />
+                        <stop offset=".72" stop-color="#d0d6d8" />
+                        <stop offset="1" stop-color="#929da2" />
+                      </linearGradient>
+                      <linearGradient id="heroCardMetalBrush" x1="0" y1="0" x2="0" y2="1">
+                        <stop stop-color="#fff" stop-opacity=".2" />
+                        <stop offset=".48" stop-color="#fff" stop-opacity="0" />
+                        <stop offset="1" stop-color="#253137" stop-opacity=".14" />
+                      </linearGradient>
+                      <linearGradient id="heroCardMetalEdge" x1="0" y1="0" x2="1" y2=".15">
+                        <stop stop-color="#eef2f1" stop-opacity=".82" />
+                        <stop offset=".55" stop-color="#5a666c" stop-opacity=".62" />
+                        <stop offset="1" stop-color="#f4f6f5" stop-opacity=".72" />
+                      </linearGradient>
+                      <linearGradient id="heroCardEtch" x1="0" y1="0" x2="520" y2="320" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#7aa82c" stop-opacity=".76" />
+                        <stop offset=".28" stop-color="#c5ff53" stop-opacity=".96" />
+                        <stop offset=".5" stop-color="#f0f7df" stop-opacity=".9" />
+                        <stop offset=".72" stop-color="#83dfaa" stop-opacity=".9" />
+                        <stop offset="1" stop-color="#b8f044" stop-opacity=".82" />
+                      </linearGradient>
+                      <clipPath id="heroCardMetalClip">
+                        <path d="M302 0H520V320H226c13-27 12-55 25-81 17-34 11-59 27-91 17-34 13-65 24-96Z" />
+                      </clipPath>
+                      <pattern id="heroCardGuilloche" width="30" height="26" patternUnits="userSpaceOnUse">
+                        <path d="M-30 6C-20-2-10 14 0 6S20-2 30 6 50 14 60 6M-30 19C-20 11-10 27 0 19S20 11 30 19 50 27 60 19" fill="none" stroke="url(#heroCardEtch)" stroke-opacity=".88" stroke-width=".8" vector-effect="non-scaling-stroke" />
+                        <path d="M-15-13C-7-3-23 7-15 17S-7 37-15 47 1 57 9 47 17 27 9 17 1-3 9-13M15-13C23-3 7 7 15 17s8 20 0 30 8 10 16 0 8-20 0-30-8-20 0-30" fill="none" stroke="url(#heroCardEtch)" stroke-opacity=".58" stroke-width=".65" vector-effect="non-scaling-stroke" />
+                      </pattern>
+                    </defs>
+                    <g clip-path="url(#heroCardMetalClip)">
+                      <rect width="520" height="320" fill="url(#heroCardMetal)" />
+                      <rect width="520" height="320" fill="url(#heroCardMetalBrush)" />
+                      <rect class="metal-etch" width="520" height="320" fill="url(#heroCardGuilloche)" />
+                    </g>
+                    <path d="M302 0c-11 31-7 63-24 96-16 32-10 57-27 91-13 26-12 54-25 81" fill="none" stroke="url(#heroCardMetalEdge)" stroke-width="1" vector-effect="non-scaling-stroke" />
+                    <path d="m354 69 2.8 8.2 8.2 2.8-8.2 2.8-2.8 8.2-2.8-8.2-8.2-2.8 8.2-2.8 2.8-8.2Z" fill="none" stroke="#39454b" stroke-opacity=".72" stroke-width=".7" vector-effect="non-scaling-stroke" />
+                    <path d="m354 73 1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8 1.8-5.2Z" fill="none" stroke="#f4f6f5" stroke-opacity=".66" stroke-width=".45" vector-effect="non-scaling-stroke" />
+                    <path class="card-wave-shadow" d="M323 64c32 30 67 57 69 91 2 35-31 71-76 111 52-31 103-71 143-97 26-17 50-25 73-29V90c-57 9-101 13-136 9-33-4-55-20-73-35Z" />
+                    <path class="card-wave" d="M323 64c32 30 67 57 69 91 2 35-31 71-76 111 52-31 103-71 143-97 26-17 50-25 73-29V90c-57 9-101 13-136 9-33-4-55-20-73-35Z" />
+                    <path class="card-wave-rim" d="M323 64c32 30 67 57 69 91 2 35-31 71-76 111 52-31 103-71 143-97 26-17 50-25 73-29V90c-57 9-101 13-136 9-33-4-55-20-73-35Z" />
+                    <path class="card-wave-shadow" d="M532 158c-48-6-88 4-124 28-39 26-62 61-92 96 40-16 76-37 108-56 34-20 69-30 108-24v-44Z" />
+                    <path class="card-wave card-wave-alt" d="M532 158c-48-6-88 4-124 28-39 26-62 61-92 96 40-16 76-37 108-56 34-20 69-30 108-24v-44Z" />
+                    <path class="card-wave-rim" d="M532 158c-48-6-88 4-124 28-39 26-62 61-92 96 40-16 76-37 108-56 34-20 69-30 108-24" />
+                    <path class="card-wave-glint" d="M455 103c24-12 47-18 69-20M409 149c-20 9-35 22-47 38M388 176c-15 13-26 28-36 45" />
+                    <path class="card-wave-glint" d="M459 130c24-6 48-7 71-4M375 196c-11 13-20 28-26 45M338 265c-5 15-10 29-16 42" />
+                    <rect class="card-grain" width="520" height="320" filter="url(#cardTexture)" />
+                  </svg>
+                  <div class="premium-card-top">
+                    <svg class="premium-logo" viewBox="0 0 28 28" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="novaMarkMetal" x1="0" y1="0" x2="1" y2="1">
+                          <stop stop-color="#f2f4e9" />
+                          <stop offset=".42" stop-color="#aab9a5" />
+                          <stop offset=".7" stop-color="#d4e5a0" />
+                          <stop offset="1" stop-color="#75836e" />
+                        </linearGradient>
+                      </defs>
+                      <path d="m14 1.5 3.2 9.3 9.3 3.2-9.3 3.2-3.2 9.3-3.2-9.3-9.3-3.2 9.3-3.2L14 1.5Z" fill="url(#novaMarkMetal)" />
+                      <path d="m10.1 12.3 7 4.8-1.4 1.8-7-4.8 1.4-1.8Z" fill="#111313" />
+                    </svg>
+                    <span>NOVA<br /><small>BANK</small></span><b class="card-tier">INFINITE</b>
+                  </div>
+                  <svg class="premium-chip" viewBox="0 0 64 48" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="chipMetal" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#E4D9AA" />
+                        <stop offset=".45" stop-color="#A9A17E" />
+                        <stop offset=".72" stop-color="#D2C792" />
+                        <stop offset="1" stop-color="#87846B" />
+                      </linearGradient>
+                    </defs>
+                    <rect x=".75" y=".75" width="62.5" height="46.5" rx="8" fill="url(#chipMetal)" stroke="#EEE5BE" stroke-opacity=".7" stroke-width="1.5" />
+                    <path d="M22 1v46M42 1v46M1 16h21m-21 16h21M42 16h21M42 32h21M22 16c5 0 10 4 10 8s-5 8-10 8m20-16c-5 0-10 4-10 8s5 8 10 8" fill="none" stroke="#65634F" stroke-opacity=".72" stroke-width="1.2" />
+                    <path d="M4 4h56" stroke="#FFF9D8" stroke-opacity=".52" />
+                  </svg>
+                  <svg class="card-contactless" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M8.2 7.8a6 6 0 0 1 0 8.4M11.5 4.5a10.7 10.7 0 0 1 0 15M4.9 11.1a1.8 1.8 0 0 1 0 1.8" />
+                  </svg>
+                  <div class="premium-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;8426</div>
+                  <div class="premium-card-bottom"><span>ALEX ANTONOV<small>CARDHOLDER</small></span><strong>VISA</strong></div>
+                </div>
+              </div>
+              <span class="stage-caption">CRAFTED FOR YOUR NEXT CHAPTER</span>
+            </div>
+          </section>
+
+          <section class="landing-section product-shortcuts" aria-labelledby="productsTitle">
+            <div class="landing-heading">
+              <div><span class="section-kicker">ПРОДУКТЫ NOVA</span><h2 id="productsTitle">Финансы под ваши планы</h2></div>
+              <p>От повседневных платежей до больших целей — всё в одном месте.</p>
+              <button class="promo-link" type="button" data-view="services">Все сервисы <span>→</span></button>
+            </div>
+            <div class="product-grid">
+              <button class="product-tile tile-credit" type="button" data-jump="credit">
+                <span class="tile-icon">↗</span><span class="tile-copy"><small>КРЕДИТ НАЛИЧНЫМИ</small><strong>На важные планы</strong><em>Рассчитайте примерный платёж</em></span><b>→</b>
+                <span class="tile-glow"></span>
+              </button>
+              <button class="product-tile tile-deposit" type="button" data-jump="deposits">
+                <span class="tile-icon">✳</span><span class="tile-copy"><small>ВКЛАД NOVA</small><strong>Пусть сбережения растут</strong><em>Выберите сумму и срок</em></span><b>→</b>
+                <span class="tile-glow"></span>
+              </button>
+              <button class="product-tile tile-app" type="button" data-jump="cards">
+                <span class="tile-icon">▣</span><span class="tile-copy"><small>КАРТА NOVA INFINITE</small><strong>Больше возможностей</strong><em>Управление картой в приложении</em></span><b>→</b>
+                <span class="tile-glow"></span>
+              </button>
+            </div>
+          </section>
+
+          <div class="hero-grid">
+            <article class="balance-panel">
+              <div class="panel-heading">
+                <div>
+                  <p>Общий баланс</p>
+                  <div class="balance-line">
+                    <h2 data-counter="24680.50">$24,680.50</h2>
+                    <button class="eye-button" id="balanceEye" type="button" aria-label="Скрыть демо-баланс" aria-pressed="false">
+                      <svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z" /><circle cx="12" cy="12" r="2.5" /></svg>
+                    </button>
+                  </div>
+                </div>
+                <span class="trend">↗ 8.4%</span>
+              </div>
+              <div class="chart" role="group" aria-label="Интерактивный демонстрационный график баланса за неделю">
+                <div class="chart-readout" id="chartReadout" aria-live="polite"></div>
+                <div class="chart-grid"><i></i><i></i><i></i><i></i></div>
+                <svg id="balanceChart" viewBox="0 0 700 180" preserveAspectRatio="none" aria-label="Баланс по дням. Перемещайте точку касанием, мышью или стрелками клавиатуры.">
+                  <defs>
+                    <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#bdff3b" stop-opacity=".28" />
+                      <stop offset="100%" stop-color="#bdff3b" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path class="area" id="balanceArea" />
+                  <path class="line" id="balanceLine" />
+                  <line class="chart-guide" id="chartGuide" y1="0" y2="180" />
+                  <circle class="chart-point" id="chartPoint" cx="0" cy="0" r="6" tabindex="0" role="slider" aria-label="День на графике баланса" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="6" aria-valuenow="6" aria-valuetext="Выбран последний день недели" />
+                </svg>
+                <div class="chart-days" id="chartDays" aria-hidden="true"></div>
+              </div>
+            </article>
+
+            <article class="quick-card">
+              <div class="panel-heading">
+                <div><p>Моя карта</p><span class="card-state">Демо-карта · статус не подключён</span></div>
+                <button class="dots" type="button" data-action="cardmenu">•••</button>
+              </div>
+              <div class="bank-card">
+                <div class="card-glow"></div>
+                <div class="card-top"><span class="mini-brand"><img src="nova-mark.svg" alt="" /></span><span>NOVA</span></div>
+                <div class="card-chip"><i></i><i></i><i></i></div>
+                <div class="card-number">•••• •••• •••• 8426</div>
+                <div class="card-meta"><span><small>ВЛАДЕЛЕЦ</small>Алексей Антонов</span><strong>VISA<br />Infinite</strong></div>
+              </div>
+              <div class="card-limit">
+                <div><span>Потрачено в этом месяце</span><strong id="spentValue">$2,840.20</strong></div>
+                <div class="limit-track"><i></i></div>
+                <small>Лимит: $8,000</small>
+              </div>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel transactions-panel">
+              <div class="panel-heading">
+                <h3>Последние демо-операции</h3>
+                <button class="text-button" type="button" data-action="allTransactions">Все операции <span>→</span></button>
+              </div>
+              <div class="transaction-list">
+                <button class="transaction" type="button" data-transaction="spotify" data-category="subscriptions" aria-label="Детали операции: Spotify Premium, 10 долларов 99 центов">
+                  <span class="merchant spotify"><b>◉</b></span>
+                  <span class="merchant-info"><strong>Spotify Premium</strong><small>Подписка · Сегодня, 10:42</small></span>
+                  <strong class="price">−$10.99</strong>
+                </button>
+                <button class="transaction" type="button" data-transaction="maria" data-category="transfer" aria-label="Детали операции: перевод от Марии Ивановой, 850 долларов">
+                  <span class="merchant avatar">МИ</span>
+                  <span class="merchant-info"><strong>Мария Иванова</strong><small>Перевод · Вчера, 18:30</small></span>
+                  <strong class="price income">+$850.00</strong>
+                </button>
+                <button class="transaction" type="button" data-transaction="coffee" data-category="food" aria-label="Детали операции: Artisan Coffee, 8 долларов 40 центов">
+                  <span class="merchant coffee">☕</span>
+                  <span class="merchant-info"><strong>Artisan Coffee</strong><small>Кафе · 14 дек, 09:12</small></span>
+                  <strong class="price">−$8.40</strong>
+                </button>
+                <button class="transaction" type="button" data-transaction="market" data-category="shopping" aria-label="Детали операции: Samara Market, 126 долларов 80 центов">
+                  <span class="merchant shopping">S</span>
+                  <span class="merchant-info"><strong>Samara Market</strong><small>Покупки · 13 дек, 16:22</small></span>
+                  <strong class="price">−$126.80</strong>
+                </button>
+              </div>
+            </article>
+
+            <article class="panel services-panel">
+              <div class="panel-heading"><h3>Быстрые действия</h3></div>
+              <div class="quick-actions">
+                <button type="button" data-action="transfer"><span>↗</span><strong>Перевод</strong></button>
+                <button type="button" data-action="topup"><span>＋</span><strong>Пополнить</strong></button>
+                <button type="button" data-action="exchange"><span>⇄</span><strong>Обмен</strong></button>
+                <button type="button" data-action="bills"><span>▦</span><strong>Счета</strong></button>
+              </div>
+              <button class="insight" type="button" data-action="insight">
+                <span class="insight-icon">✦</span>
+                <span><small>ПОДПИСКИ · ДЕМО</small><strong>Проверьте регулярные списания</strong></span>
+                <b>→</b>
+              </button>
+            </article>
+          </div>
+
+          <div class="feature-grid">
+            <article class="panel savings-panel">
+              <div class="panel-heading">
+                <h3>Цели накоплений</h3>
+                <button class="text-button" type="button" data-action="newGoal">＋ Новая цель</button>
+              </div>
+              <button class="savings-goal" type="button" data-action="addToGoal">
+                <span class="goal-image">
+                  <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Пейзаж Бали" loading="lazy" />
+                </span>
+                <span class="goal-info">
+                  <small>ЦЕЛЬ</small>
+                  <strong>Отпуск на Бали</strong>
+                  <span class="goal-progress"><i id="goalProgress"></i></span>
+                  <span class="goal-meta"><b id="goalSaved">$1,250</b> из $3,000</span>
+                </span>
+                <b class="goal-arrow">→</b>
+              </button>
+            </article>
+
+            <article class="panel cashback-mini">
+              <div class="panel-heading"><h3>Кэшбэк</h3><button class="dots" type="button" data-action="cashback">•••</button></div>
+              <p>Доступно к оплате</p>
+              <strong>$186.40</strong>
+              <div class="cashback-category"><span>✦</span><div><b>Продукты</b><small>До 12% · до 31 декабря</small></div></div>
+              <button class="cashback-button" type="button" data-action="cashback">Посмотреть предложения</button>
+            </article>
+          </div>
+
+          <div class="feature-grid">
+            <article class="panel contacts-panel">
+              <div class="panel-heading"><h3>Быстрый перевод</h3><button class="text-button" type="button" data-action="contacts">Все контакты</button></div>
+              <div class="contacts">
+                <button type="button" data-contact="Мария Иванова"><span class="contact-avatar contact-maria" aria-hidden="true">МИ</span><span>Мария</span></button>
+                <button type="button" data-contact="Дмитрий Соколов"><span class="contact-avatar contact-dmitry" aria-hidden="true">ДС</span><span>Дмитрий</span></button>
+                <button type="button" data-contact="Анна Петрова"><span class="contact-avatar contact-anna" aria-hidden="true">АП</span><span>Анна</span></button>
+                <button type="button" data-contact="QR-код" data-action="qr"><span class="qr-mini">⌗</span><span>QR-код</span></button>
+              </div>
+            </article>
+
+            <article class="panel security-mini">
+              <div class="panel-heading"><h3>Безопасность</h3><span class="secure-state">Демо · не подключено</span></div>
+              <div class="security-row"><span class="security-icon">♢</span><div><strong id="freezeCardLabel">Заморозить демо-карту</strong><small id="freezeCardStatus">Это демонстрация; реальная карта не меняется</small></div><button class="toggle" id="freezeCard" type="button" aria-label="Заморозить демо-карту" aria-pressed="false"><i></i></button></div>
+            </article>
+          </div>
+
+          <section class="landing-section calculator-section" id="landingCalculator" aria-labelledby="calcTitle">
+            <div class="landing-heading">
+              <div><span class="section-kicker">ПЛАНИРУЙТЕ ЗАРАНЕЕ</span><h2 id="calcTitle">Считайте на своих условиях</h2></div>
+              <p>Настройте параметры и посмотрите ориентировочный результат.</p>
+            </div>
+            <div class="calculator-card">
+              <div class="calculator-top">
+                <div class="calc-tabs" role="tablist" aria-label="Выберите продукт">
+                  <button class="calc-tab active" id="loanTab" type="button" role="tab" aria-selected="true" aria-controls="calcPanel" data-calc-mode="loan">Кредит</button>
+                  <button class="calc-tab" id="depositTab" type="button" role="tab" aria-selected="false" aria-controls="calcPanel" data-calc-mode="deposit">Вклад</button>
+                </div>
+                <span class="demo-label">ДЕМО-РАСЧЁТ</span>
+              </div>
+              <div class="calc-body" id="calcPanel" role="tabpanel" aria-labelledby="loanTab">
+                <div class="calc-controls">
+                  <div class="calc-control">
+                    <div class="calc-label"><label for="calcAmount">Сумма</label><output id="calcAmountText" for="calcAmount">$15,000</output></div>
+                    <input id="calcAmount" type="range" min="500" max="250000" step="500" value="15000" />
+                    <div class="range-ends"><span>$500</span><span>$250,000</span></div>
+                  </div>
+                  <div class="calc-control">
+                    <div class="calc-label"><label for="calcTerm">Срок</label><output id="calcTermText" for="calcTerm">24 месяца</output></div>
+                    <input id="calcTerm" type="range" min="3" max="60" step="1" value="24" />
+                    <div class="range-ends"><span>3 мес.</span><span>60 мес.</span></div>
+                  </div>
+                  <div class="calc-control">
+                    <div class="calc-label"><label for="calcRate">Годовая ставка</label><output id="calcRateText" for="calcRate">13.9%</output></div>
+                    <input id="calcRate" type="range" min="1" max="30" step="0.1" value="13.9" />
+                    <div class="range-ends"><span>1%</span><span>30%</span></div>
+                  </div>
+                </div>
+                <div class="calc-result">
+                  <span class="result-orb">N</span>
+                  <div class="result-copy"><small id="calcResultLabel">Примерный платёж в месяц</small><strong id="calcResult" aria-live="polite">$719.65</strong><span id="calcResultDetail">Общая сумма выплат: $17,271.60</span></div>
+                  <button class="lime-button" type="button" id="calcAction" data-jump="credit">Подробнее о кредите <span>→</span></button>
+                </div>
+              </div>
+              <p class="calc-note">Расчёт ориентировочный: не является предложением или гарантией одобрения. Фактические ставка, платёж и доходность зависят от продукта и индивидуальных условий. Демо-ставки указаны для примера.</p>
+            </div>
+          </section>
+
+          <section class="landing-section fx-section" aria-labelledby="fxTitle">
+            <div class="landing-heading">
+              <div><span class="section-kicker">МИР БЛИЖЕ</span><h2 id="fxTitle">Курсы и конвертер</h2></div>
+              <span class="fx-updated">Демонстрационные ориентиры</span>
+            </div>
+            <div class="fx-layout">
+              <article class="fx-table-wrap" aria-label="Таблица демонстрационных курсов валют">
+                <div class="fx-table-title"><strong>Курсы валют</strong><span>к USD</span></div>
+                <table class="fx-table">
+                  <caption class="sr-only">Демонстрационные курсы валют к доллару США</caption>
+                  <thead><tr><th scope="col">Валюта</th><th scope="col">Курс к USD</th><th scope="col">24 часа</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="currency-icon">$</span><span class="currency-name"><b>USD</b><small>Доллар США</small></span></td><td class="fx-value">1.0000</td><td class="fx-change-cell"><span class="rate-change flat-change">—</span><svg class="fx-sparkline neutral" viewBox="0 0 64 24" aria-hidden="true"><path d="M1 12h62" /></svg></td></tr>
+                    <tr><td><span class="currency-icon euro">€</span><span class="currency-name"><b>EUR</b><small>Евро</small></span></td><td class="fx-value">1.0800</td><td class="fx-change-cell"><span class="rate-change up-change">+0.24%</span><svg class="fx-sparkline" viewBox="0 0 64 24" aria-hidden="true"><path d="M1 19 10 15 18 17 27 9 36 13 45 6 54 9 63 3" /></svg></td></tr>
+                    <tr><td><span class="currency-icon ruble">₽</span><span class="currency-name"><b>RUB</b><small>Рубль</small></span></td><td class="fx-value">0.0110</td><td class="fx-change-cell"><span class="rate-change down-change">−0.12%</span><svg class="fx-sparkline negative" viewBox="0 0 64 24" aria-hidden="true"><path d="m1 4 9 5 8-2 9 8 9-4 9 7 9-3 9 4" /></svg></td></tr>
+                    <tr><td><span class="currency-icon pound">£</span><span class="currency-name"><b>GBP</b><small>Фунт стерлингов</small></span></td><td class="fx-value">1.2700</td><td class="fx-change-cell"><span class="rate-change up-change">+0.08%</span><svg class="fx-sparkline" viewBox="0 0 64 24" aria-hidden="true"><path d="m1 17 9-4 8 3 9-8 9 5 9-3 9-5 9 1" /></svg></td></tr>
+                  </tbody>
+                </table>
+                <p class="fx-disclaimer">Курсы демонстрационные и не являются офертой. Курс операции может отличаться.</p>
+              </article>
+              <article class="fx-converter">
+                <div class="converter-heading"><span class="section-kicker">БЫСТРЫЙ РАСЧЁТ</span><span class="converter-spark">⇄</span></div>
+                <div class="converter-field"><span>У меня есть</span><span class="converter-input"><input id="fxAmount" type="number" min="0" step="any" value="100" aria-label="Сумма для конвертации" /><select id="fxFrom" aria-label="Исходная валюта"><option value="USD">USD</option><option value="EUR">EUR</option><option value="RUB">RUB</option><option value="GBP">GBP</option></select></span></div>
+                <button class="swap-currency" id="fxSwap" type="button" aria-label="Поменять валюты местами">⇅</button>
+                <div class="converter-field"><span>Получаю примерно</span><span class="converter-input result-input"><output id="fxResult" aria-live="polite">108.00</output><select id="fxTo" aria-label="Целевая валюта"><option value="EUR">EUR</option><option value="USD">USD</option><option value="RUB">RUB</option><option value="GBP">GBP</option></select></span></div>
+                <p class="converter-rate" id="fxRate">1 USD ≈ 1.0800 EUR</p>
+                <button class="converter-cta" type="button" data-jump="payments">К обмену в приложении <span>↗</span></button>
+              </article>
+            </div>
+          </section>
+
+          <section class="campaign-section" aria-labelledby="campaignTitle">
+            <div class="landing-heading">
+              <div><span class="section-kicker">НОВОСТИ NOVA</span><h2 id="campaignTitle">Идеи для ваших планов</h2></div>
+              <button class="promo-link" type="button" data-action="allCampaigns">Все новости <span>→</span></button>
+            </div>
+            <div class="campaign-grid">
+              <article class="campaign-card campaign-travel">
+                <div class="campaign-photo" role="img" aria-label="Горы и озеро"></div>
+                <div class="campaign-text"><span>ПУТЕШЕСТВИЯ · 4 МИН ЧТЕНИЯ</span><h3>Планы на поездку? Начните с умного бюджета</h3><button type="button" data-jump="travel">Собрать поездку <b>→</b></button></div>
+              </article>
+              <article class="campaign-card campaign-savings">
+                <div class="campaign-photo" role="img" aria-label="Светлый интерьер"></div>
+                <div class="campaign-text"><span>ФИНАНСЫ · 3 МИН ЧТЕНИЯ</span><h3>Маленькие шаги к большой цели</h3><button type="button" data-jump="goals">Создать цель <b>→</b></button></div>
+              </article>
+              <article class="campaign-card campaign-cardstory">
+                <div class="campaign-photo" role="img" aria-label="Банковская карта на столе"></div>
+                <div class="campaign-text"><span>NOVA INFINITE · НОВОЕ</span><h3>Знакомьтесь: карта, которая подстраивается под вас</h3><button type="button" data-jump="cards">Узнать о карте <b>→</b></button></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="app-promo" aria-labelledby="appPromoTitle">
+            <div class="app-promo-copy">
+              <span class="section-kicker">NOVA В ВАШЕМ ТЕЛЕФОНЕ</span>
+              <h2 id="appPromoTitle">Ваш банк.<br /><span>Всегда рядом.</span></h2>
+              <p>Переводите, следите за целями и управляйте картой — в одном удобном приложении.</p>
+              <div class="store-buttons"><button type="button" data-action="appDownload"><span></span><small>Скоро в <b>App Store</b></small></button><button type="button" data-action="appDownload"><span>▶</span><small>Скоро в <b>Google Play</b></small></button></div>
+              <small class="app-note">Демо-концепт приложения. Ссылки на магазины пока не подключены.</small>
+            </div>
+            <div class="phone-stage">
+              <div class="phone-device">
+                <div class="phone-island"></div>
+                <div class="phone-screen">
+                  <div class="phone-status"><span>9:41</span><span>●●● ▰</span></div>
+                  <div class="phone-greeting">Доброе утро,<br /><b>Алексей</b></div>
+                  <div class="phone-balance"><small>ОБЩИЙ БАЛАНС</small><strong>$24,680</strong><span>↗ 8.4% за месяц</span></div>
+                  <div class="phone-quick"><i>↗</i><i>＋</i><i>⇄</i><i>▦</i></div>
+                  <div class="phone-transactions"><small>ПОСЛЕДНИЕ ОПЕРАЦИИ</small><span><i>◉</i> Покупки <b>−$24.80</b></span><span><i>↗</i> Перевод <b>+$850</b></span><span><i>☕</i> Кофе <b>−$8.40</b></span></div>
+                </div>
+              </div>
+              <div class="qr-card"><span class="qr-frame"><img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;margin=8&amp;data=https%3A%2F%2Fnovabank.example%2Fapp" alt="Демо QR-код приложения Nova" loading="lazy" /></span><span><b>Откройте демо-приложение</b><small>Наведите камеру на QR-код</small></span></div>
+            </div>
+          </section>
+
+          <footer class="site-footer">
+            <div class="footer-top">
+              <div class="footer-brand"><a class="brand" href="#overview" data-view="overview"><img class="brand-symbol" src="nova-mark.svg" alt="" /><span>NOVA</span></a><p>Банк для ваших планов.<br />И для всего, что между ними.</p></div>
+              <div class="footer-column"><b>Продукты</b><button type="button" data-jump="cards">Карты</button><button type="button" data-jump="credit">Кредиты</button><button type="button" data-jump="deposits">Вклады</button><button type="button" data-jump="investments">Инвестиции</button></div>
+              <div class="footer-column"><b>Помощь</b><button type="button" data-action="support">Поддержка</button><button type="button" data-action="support">Частые вопросы</button><button type="button" data-action="support">Безопасность</button><button type="button" data-action="support">Связаться с нами</button></div>
+              <div class="footer-column"><b>О Nova</b><button type="button" data-action="about">О банке</button><button type="button" data-action="about">Новости</button><button type="button" data-action="about">Карьера</button><button type="button" data-action="about">Партнёрам</button></div>
+            </div>
+            <div class="footer-legal"><span>© 2026 Nova Bank · Учебный демо-проект</span><div><button type="button" data-action="legal">Конфиденциальность</button><button type="button" data-action="legal">Условия использования</button><button type="button" data-action="legal">Раскрытие информации</button></div></div>
+            <p class="footer-disclaimer">Все продукты, тарифы, курсы, ставки и предложения на этой странице приведены исключительно для демонстрации интерфейса и не являются реальными финансовыми услугами, публичной офертой или индивидуальной рекомендацией. Не вводите реальные персональные и платёжные данные.</p>
+          </footer>
+        </section>
+
+        <section class="view" id="analytics">
+          <div class="analytics-grid">
+            <article class="panel stat-card"><p>Расходы</p><h2>$2,840.20</h2><span class="trend down">↓ 3.2%</span></article>
+            <article class="panel stat-card"><p>Доходы</p><h2>$5,420.00</h2><span class="trend">↗ 12.8%</span></article>
+            <article class="panel stat-card"><p>Накопления</p><h2>$9,250.00</h2><span class="trend">↗ 6.1%</span></article>
+          </div>
+          <article class="panel category-chart">
+            <div class="panel-heading"><h3>Расходы по категориям</h3><button class="text-button" type="button">Декабрь⌄</button></div>
+            <div class="category-bars">
+              <div><span>Продукты</span><i><b class="bar-groceries"></b></i><strong>$720</strong></div>
+              <div><span>Жильё</span><i><b class="bar-housing"></b></i><strong>$610</strong></div>
+              <div><span>Переводы</span><i><b class="bar-transfers"></b></i><strong>$430</strong></div>
+              <div><span>Развлечения</span><i><b class="bar-entertainment"></b></i><strong>$280</strong></div>
+              <div><span>Другое</span><i><b class="bar-other"></b></i><strong>$196</strong></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" id="cards">
+          <div class="cards-layout">
+            <article class="bank-card large"><div class="card-glow"></div><div class="card-top"><span class="mini-brand"><img src="nova-mark.svg" alt="" /></span><span>NOVA · ДЕМО</span></div><div class="card-chip"><i></i><i></i><i></i></div><div class="card-number">•••• •••• •••• 8426</div><div class="card-meta"><span><small>ВЛАДЕЛЕЦ</small>Алексей Антонов</span><strong>VISA<br />Infinite</strong></div></article>
+            <article class="panel card-settings"><h3>Настройки карты · демо</h3><div class="setting-row"><span><strong>Онлайн-покупки</strong><small>Оплата в интернете</small></span><button class="toggle active" type="button" aria-label="Демо-настройка: онлайн-покупки" aria-pressed="true"><i></i></button></div><div class="setting-row"><span><strong>За границей</strong><small>Международные операции</small></span><button class="toggle" type="button" aria-label="Демо-настройка: операции за границей" aria-pressed="false"><i></i></button></div><div class="setting-row"><span><strong>Уведомления</strong><small>Push и SMS-информирование</small></span><button class="toggle active" type="button" aria-label="Демо-настройка: уведомления" aria-pressed="true"><i></i></button></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="payments">
+          <article class="panel payments-list">
+            <div class="panel-heading"><h3>Платежи и шаблоны</h3><button class="text-button" type="button" data-action="newTemplate">＋ Новый шаблон</button></div>
+            <button class="payment-template" type="button" data-action="transfer"><span class="merchant avatar">МИ</span><span><strong>Мария Иванова</strong><small>Перевод по номеру карты</small></span><b>→</b></button>
+            <button class="payment-template" type="button" data-action="bills"><span class="merchant blue">⌂</span><span><strong>ЖКХ и коммунальные услуги</strong><small>Следующее списание: 20 декабря</small></span><b>→</b></button>
+            <button class="payment-template" type="button" data-action="bills"><span class="merchant orange">☎</span><span><strong>Связь и интернет</strong><small>Автоплатёж включён</small></span><b>→</b></button>
+          </article>
+        </section>
+
+        <section class="view" id="goals">
+          <div class="goals-layout">
+            <article class="panel goal-detail">
+              <span class="goal-detail-image"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&amp;fit=crop&amp;w=1400&amp;q=88" alt="Пейзаж Бали" /></span>
+              <div class="goal-detail-content">
+                <small>АКТИВНАЯ ЦЕЛЬ</small>
+                <h2>Отпуск на Бали</h2>
+                <strong class="goal-large" id="goalLarge">$1,250</strong>
+                <span class="goal-large-label">из $3,000</span>
+                <div class="goal-progress large"><i id="goalProgressLarge"></i></div>
+                <div class="goal-detail-actions"><button class="dialog-submit" type="button" data-action="addToGoal">Пополнить цель</button><button class="secondary-button" type="button" data-action="goalSettings">Настроить</button></div>
+              </div>
+            </article>
+            <article class="panel goal-stats"><h3>Прогноз</h3><strong>4 месяца</strong><p>до достижения цели</p><hr /><span>Регулярное пополнение</span><b>$437 / месяц</b></article>
+          </div>
+        </section>
+
+        <section class="view" id="subscriptions">
+          <article class="panel subscriptions-list">
+            <div class="panel-heading"><h3>Мои подписки</h3><span class="subscription-total">$48.97 / месяц</span></div>
+            <div class="subscription-row"><span class="subscription-logo spotify">S</span><span><strong>Spotify Premium</strong><small>Следующее списание · 28 декабря</small></span><b>$10.99</b><button class="toggle subscription-toggle active" type="button" aria-label="Демо-подписка Spotify Premium" aria-pressed="true"><i></i></button></div>
+            <div class="subscription-row"><span class="subscription-logo netflix">N</span><span><strong>Netflix</strong><small>Следующее списание · 30 декабря</small></span><b>$16.99</b><button class="toggle subscription-toggle active" type="button" aria-label="Демо-подписка Netflix" aria-pressed="true"><i></i></button></div>
+            <div class="subscription-row"><span class="subscription-logo cloud">☁</span><span><strong>iCloud+</strong><small>Следующее списание · 5 января</small></span><b>$2.99</b><button class="toggle subscription-toggle" type="button" aria-label="Демо-подписка iCloud+" aria-pressed="false"><i></i></button></div>
+            <div class="subscription-row"><span class="subscription-logo youtube">▶</span><span><strong>YouTube Premium</strong><small>Следующее списание · 8 января</small></span><b>$18.00</b><button class="toggle subscription-toggle active" type="button" aria-label="Демо-подписка YouTube Premium" aria-pressed="true"><i></i></button></div>
+          </article>
+        </section>
+
+        <section class="view" id="cashback">
+          <div class="cashback-layout">
+            <article class="panel cashback-total"><p>Доступный кэшбэк</p><h2>$186.40</h2><button class="dialog-submit" type="button" data-action="cashbackWithdraw">Вывести кэшбэк</button></article>
+            <article class="panel cashback-offers"><div class="panel-heading"><h3>Активные предложения</h3><span class="secure-state">До 31 декабря</span></div><div class="offer-row"><span>G</span><div><strong>Продукты</strong><small>До 12% при оплате картой NOVA</small></div><b>12%</b></div><div class="offer-row"><span>☕</span><div><strong>Кафе и рестораны</strong><small>До 800 ₽ в месяц</small></div><b>8%</b></div><div class="offer-row"><span>⬡</span><div><strong>Такси</strong><small>Лимит $25 на декабрь</small></div><b>5%</b></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="family">
+          <div class="family-grid">
+            <article class="panel family-overview">
+              <div class="panel-heading"><div><p>Семейный счёт</p><h3>Антоновы</h3></div><button class="text-button" type="button" data-action="inviteFamily">＋ Пригласить</button></div>
+              <strong class="family-balance">$4,820.00</strong>
+              <div class="family-members">
+                <button type="button" data-action="familyMember"><span class="family-avatar family-alex" aria-hidden="true">АА</span><span><b>Алексей</b><small>Владелец</small></span><strong>$2,100</strong></button>
+                <button type="button" data-action="familyMember"><span class="family-avatar family-maria" aria-hidden="true">МИ</span><span><b>Мария</b><small>Второй участник</small></span><strong>$1,820</strong></button>
+                <button type="button" data-action="familyMember"><span class="family-avatar family-liza" aria-hidden="true">АЛ</span><span><b>Лиза</b><small>Детская карта</small></span><strong>$240</strong></button>
+              </div>
+            </article>
+            <article class="panel family-budgets">
+              <div class="panel-heading"><h3>Семейный лимит</h3><span class="secure-state">Ноябрь</span></div>
+              <div class="family-ring"><span><strong>68%</strong><small>использовано</small></span></div>
+              <div class="family-meter"><span>Потрачено</span><b>$1,360</b></div>
+              <div class="family-meter"><span>Осталось</span><b>$640</b></div>
+              <button class="secondary-button full" type="button" data-action="familyLimit">Изменить лимит</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="deposits">
+          <div class="deposit-grid">
+            <article class="panel deposit-hero"><div><p>Накопительный вклад</p><h2>До 8.4% годовых</h2><span>Процентная ставка на остаток</span></div><button class="lime-button" type="button" data-action="openDeposit">Открыть вклад</button></article>
+            <article class="panel deposit-calculator">
+              <div class="panel-heading"><h3>Калькулятор дохода</h3><span class="secure-state">Демо</span></div>
+              <div class="deposit-fields"><label>Сумма<input id="depositAmount" type="number" min="100" value="10000" /></label><label>Срок<select id="depositTerm"><option value="12">12 месяцев</option><option value="6">6 месяцев</option><option value="24">24 месяца</option></select></label></div>
+              <div class="deposit-result"><span>Доход к концу срока</span><strong id="depositReturn">$840.00</strong></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="investments">
+          <div class="investments-grid">
+            <article class="panel portfolio-card">
+              <div class="panel-heading"><div><p>Портфель</p><h2>$12,840.60</h2></div><span class="trend">↗ 14.2%</span></div>
+              <div class="portfolio-chart">
+                <svg viewBox="0 0 700 180" preserveAspectRatio="none"><defs><linearGradient id="portfolioFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdff3b" stop-opacity=".25"/><stop offset="1" stop-color="#bdff3b" stop-opacity="0"/></linearGradient></defs><path class="portfolio-area" d="M0 150C90 140 115 120 185 128S310 60 390 95 500 58 700 24V180H0Z"/><path class="portfolio-line" d="M0 150C90 140 115 120 185 128S310 60 390 95 500 58 700 24"/></svg>
+              </div>
+            </article>
+            <article class="panel allocation-card">
+              <div class="panel-heading"><h3>Распределение</h3><button class="text-button" type="button" data-action="invest">＋ Купить</button></div>
+              <div class="allocation-bar"><i class="equity"></i><i class="bonds"></i><i class="gold"></i></div>
+              <div class="allocation-row"><span><i class="equity"></i>Акции</span><b>58%</b></div>
+              <div class="allocation-row"><span><i class="bonds"></i>Облигации</span><b>27%</b></div>
+              <div class="allocation-row"><span><i class="gold"></i>Золото</span><b>15%</b></div>
+            </article>
+          </div>
+          <article class="panel watchlist"><div class="panel-heading"><h3>Избранные активы</h3><button class="text-button" type="button" data-action="invest">Добавить</button></div><div class="asset-row"><span class="asset-logo">A</span><span><strong>Apple Inc.</strong><small>AAPL · Акции</small></span><b>$228.17</b><em>+1.8%</em></div><div class="asset-row"><span class="asset-logo nvda">N</span><span><strong>NVIDIA</strong><small>NVDA · Акции</small></span><b>$138.85</b><em>+3.4%</em></div><div class="asset-row"><span class="asset-logo btc">₿</span><span><strong>Bitcoin</strong><small>BTC · Крипто</small></span><b>$97,420</b><em class="down">−0.6%</em></div></article>
+        </section>
+
+        <section class="view" id="insurance">
+          <div class="insurance-grid">
+            <article class="panel protection-card"><div class="protection-score"><span>82</span><small>Protection Score<br />демо-пример</small></div><div><p>Условная демонстрация</p><h3>Пример оценки</h3><small class="insurance-disclaimer">Балл и примеры полисов не подтверждают наличие реальной страховой защиты.</small><button class="lime-button" type="button" data-action="claim">Открыть демо-форму</button></div></article>
+            <article class="panel policy-card"><div class="panel-heading"><h3>Примеры полисов · демо</h3><button class="text-button" type="button" data-action="buyInsurance">＋ Расчёт</button></div><div class="policy-row"><span>♥</span><div><strong>Здоровье · пример</strong><small>Условная сумма · $50,000</small></div><b>Демо</b></div><div class="policy-row"><span>⌂</span><div><strong>Недвижимость · пример</strong><small>Условная сумма · $240,000</small></div><b>Демо</b></div><div class="policy-row muted"><span>✈</span><div><strong>Путешествия</strong><small>Условный демо-расчёт</small></div><button type="button" data-action="buyInsurance">Расчёт</button></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="credit">
+          <div class="credit-grid">
+            <article class="panel credit-card"><p>Доступный кредитный лимит</p><strong>$18,450</strong><div class="credit-track"><i></i></div><div class="credit-meta"><span>Использовано <b>$6,550</b></span><span>Лимит <b>$25,000</b></span></div><div class="credit-actions"><button class="lime-button" type="button" data-action="creditPay">Погасить</button><button class="secondary-button" type="button" data-action="creditIncrease">Повысить лимит</button></div></article>
+            <article class="panel credit-plan"><div class="panel-heading"><h3>Ближайший платеж</h3><span class="secure-state">До 28 декабря</span></div><strong>$820.40</strong><p>Минимальный платеж включен</p><div class="plan-row"><span>Основной долг</span><b>$620.40</b></div><div class="plan-row"><span>Проценты</span><b>$200.00</b></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="travel">
+          <div class="travel-layout">
+            <article class="panel travel-hero"><div class="travel-image"></div><div class="travel-content"><span class="secure-state" id="travelStatus">Демо · Travel Mode выключен</span><h2>Путешествуйте спокойно</h2><p>Настройте карту и уведомления перед поездкой</p><button class="lime-button" type="button" data-action="setupTravel">Настроить поездку</button></div></article>
+            <article class="panel travel-tools"><div class="panel-heading"><h3>Полезные инструменты</h3></div><button type="button" data-action="travelRates"><span>⇄</span><span class="travel-tool-copy"><strong>Курс валют</strong><small>EUR · 1.08 USD</small></span><b>→</b></button><button type="button" data-action="travelCard"><span>▭</span><span class="travel-tool-copy"><strong>Зарубежная карта</strong><small>Условия по тарифу · демо</small></span><b>→</b></button><button type="button" data-action="travelInsurance"><span>♢</span><span class="travel-tool-copy"><strong>Страховка путешествий</strong><small>Демо-расчёт условий</small></span><b>→</b></button></article>
+          </div>
+        </section>
+
+        <section class="view" id="services">
+          <div class="landing-heading services-heading">
+            <div><span class="section-kicker">NOVA В ОДНОМ МЕСТЕ</span><h2>Все сервисы</h2></div>
+            <p>Выберите, чем хотите заняться — нужные инструменты уже здесь.</p>
+          </div>
+          <div class="service-directory-grid">
+            <button type="button" data-view="analytics"><span class="directory-icon">▥</span><span><b>Аналитика</b><small>Демо-обзор доходов и расходов</small></span><i>→</i></button>
+            <button type="button" data-view="cards"><span class="directory-icon">▭</span><span><b>Карты</b><small>Демо-карта и её настройки</small></span><i>→</i></button>
+            <button type="button" data-view="payments"><span class="directory-icon">↗</span><span><b>Платежи</b><small>Демо-переводы и шаблоны</small></span><i>→</i></button>
+            <button type="button" data-view="goals"><span class="directory-icon">◎</span><span><b>Цели накоплений</b><small>Планируйте покупки и копите постепенно</small></span><i>→</i></button>
+            <button type="button" data-view="cashback"><span class="directory-icon">✦</span><span><b>Кэшбэк и предложения</b><small>Смотрите доступные категории и бонусы</small></span><i>→</i></button>
+            <button type="button" data-view="subscriptions"><span class="directory-icon">↻</span><span><b>Подписки</b><small>Следите за регулярными списаниями</small></span><i>→</i></button>
+            <button type="button" data-view="family"><span class="directory-icon">♧</span><span><b>Семейный счёт</b><small>Общие расходы и семейные лимиты</small></span><i>→</i></button>
+            <button type="button" data-view="deposits"><span class="directory-icon">◈</span><span><b>Вклады</b><small>Рассчитайте доход и выберите срок</small></span><i>→</i></button>
+            <button type="button" data-view="investments"><span class="directory-icon">⌁</span><span><b>Инвестиции</b><small>Обзор портфеля и активов</small></span><i>→</i></button>
+            <button type="button" data-view="insurance"><span class="directory-icon">◇</span><span><b>Страхование</b><small>Полисы и страховые обращения</small></span><i>→</i></button>
+            <button type="button" data-view="credit"><span class="directory-icon">▱</span><span><b>Кредит</b><small>Лимит, платежи и заявки</small></span><i>→</i></button>
+            <button type="button" data-view="travel"><span class="directory-icon">✈</span><span><b>Путешествия</b><small>Курсы, поездки и полезные настройки</small></span><i>→</i></button>
+            <button type="button" data-action="statement"><span class="directory-icon">▤</span><span><b>Демо-выписка</b><small>Выберите период и скачайте CSV с тестовыми операциями</small></span><i>→</i></button>
+            <button type="button" data-action="disputes"><span class="directory-icon">↗</span><span><b>Обращения по операциям</b><small>Оспорьте операцию и проверьте статус демо-обращения</small></span><i>→</i></button>
+          </div>
+        </section>
+
+        <nav class="mobile-nav" aria-label="Мобильная навигация">
+          <button class="active" type="button" data-view="overview" aria-current="page"><span>⌂</span><small>Обзор</small></button>
+          <button type="button" data-view="analytics"><span>▥</span><small>Аналитика</small></button>
+          <button class="mobile-add" type="button" data-action="transfer"><span>＋</span></button>
+          <button type="button" data-view="cards"><span>▭</span><small>Карты</small></button>
+          <button type="button" data-view="payments"><span>↗</span><small>Платежи</small></button>
+        </nav>
+      </main>
+    </div>
+
+    <div class="search-overlay" id="searchOverlay">
+      <div class="search-box" role="search" aria-label="Поиск по Nova"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" aria-label="Поиск платежей, карт и операций" placeholder="Поиск платежей, карт, операций..." /><button id="closeSearch" type="button" aria-label="Закрыть поиск">ESC</button></div>
+    </div>
+
+    <dialog id="actionDialog" aria-labelledby="dialogTitle">
+      <form method="dialog" id="actionForm">
+        <div class="dialog-head"><div><small>NOVA · ДЕМО</small><h3 id="dialogTitle">Перевод</h3></div><button type="button" id="dialogClose" aria-label="Закрыть">×</button></div>
+        <div id="dialogFields"></div>
+        <button class="dialog-submit" id="dialogSubmit" value="confirm" type="submit">Продолжить</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
